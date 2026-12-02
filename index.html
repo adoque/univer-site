@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КазНПУ имени Абая</title>
+<style>
+  :root{
+    --navy:#08244B; --navy-2:#0f3570; --blue:#1d5fbf; --gold:#d9a640;
+    --bg:#f4f6fa; --card:#fff; --text:#1b2433; --muted:#5d6b80; --line:#e2e7ef;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+  /* top bar */
+  .topbar{background:var(--navy);color:#c9d4e6;font-size:13px}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
+  .topbar .links{display:flex;gap:18px;flex-wrap:wrap}
+  .topbar a:hover{color:#fff}
+  .lang{display:flex;gap:6px}
+  .lang span{padding:2px 8px;border-radius:6px;cursor:pointer}
+  .lang .on{background:var(--gold);color:var(--navy);font-weight:700}
+
+  /* header */
+  header{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 14px rgba(8,36,75,.08)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo-mark{width:46px;height:46px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:20px;border:3px solid var(--gold)}
+  .logo-text b{display:block;color:var(--navy);font-size:17px;line-height:1.1}
+  .logo-text small{color:var(--muted);font-size:12px}
+  nav ul{list-style:none;display:flex;gap:4px}
+  nav a{display:block;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px;color:var(--navy)}
+  nav a:hover{background:var(--bg)}
+  .burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer}
+  .burger span{display:block;height:2px;background:var(--navy);margin:6px 8px;border-radius:2px}
+
+  /* hero */
+  .hero{position:relative;color:#fff;overflow:hidden;
+    background:linear-gradient(100deg,rgba(8,36,75,.95) 0%,rgba(8,36,75,.8) 45%,rgba(15,53,112,.35) 100%),
+               url(img/main-building.jpg) center 30%/cover no-repeat}
+  .hero .wrap{padding-top:110px;padding-bottom:120px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+  .badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:30px;font-size:13px;margin-bottom:18px}
+  .hero h1{font-size:44px;line-height:1.15;margin-bottom:18px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{font-size:18px;color:#d6e0f0;max-width:560px;margin-bottom:28px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 24px;border-radius:10px;font-weight:700;transition:.2s}
+  .btn-gold{background:var(--gold);color:var(--navy)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(217,166,64,.4)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.5)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:28px;backdrop-filter:blur(6px)}
+  .hero-card h3{margin-bottom:14px;font-size:18px}
+  .hero-card li{list-style:none;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);display:flex;gap:10px;font-size:15px}
+  .hero-card li:last-child{border:0}
+
+  /* ticker */
+  .ticker{background:var(--gold);color:var(--navy);overflow:hidden;white-space:nowrap;font-weight:700}
+  .ticker-track{display:inline-block;padding:12px 0;animation:run 30s linear infinite}
+  .ticker-track span{margin:0 30px}
+  @keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* sections */
+  section{padding:70px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:30px;flex-wrap:wrap}
+  .head h2{font-size:32px;color:var(--navy)}
+  .head h2::after{content:"";display:block;width:60px;height:4px;background:var(--gold);border-radius:2px;margin-top:10px}
+  .more{color:var(--blue);font-weight:700}
+  .more:hover{text-decoration:underline}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-50px;position:relative;z-index:2}
+  .stat{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:0 10px 30px rgba(8,36,75,.1);text-align:center}
+  .stat b{display:block;font-size:34px;color:var(--navy)}
+  .stat span{color:var(--muted);font-size:14px}
+
+  /* news */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);transition:.25s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(8,36,75,.12)}
+  .thumb{height:200px;background-size:cover;background-position:center;transition:.4s}
+  .card:hover .thumb{transform:scale(1.05)}
+  .card .thumb-box{overflow:hidden}
+  .t1{background-image:url(img/campus.jpg)}
+  .t2{background-image:url(img/dostyk.jpg)}
+  .t3{background-image:url(img/conference.jpg);background-position:center 35%}
+
+  /* history */
+  .hist{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .hist-photos{position:relative;padding-bottom:70px}
+  .hist-photos img{width:100%;border-radius:18px;display:block;box-shadow:0 20px 40px rgba(8,36,75,.2)}
+  .hist-photos .small{position:absolute;width:62%;right:-14px;bottom:0;border:6px solid #fff;filter:grayscale(1)}
+  .hist h2{font-size:32px;color:var(--navy);margin-bottom:16px}
+  .hist h2::after{content:"";display:block;width:60px;height:4px;background:var(--gold);border-radius:2px;margin-top:10px}
+  .hist p{color:var(--muted);margin-bottom:14px}
+  .hist .year{display:inline-flex;gap:14px;align-items:center;margin-top:8px}
+  .hist .year b{font-size:46px;color:var(--gold);line-height:1}
+  .hist .year span{color:var(--navy);font-weight:700;max-width:220px;line-height:1.3}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:220px;gap:14px}
+  .gallery figure{position:relative;border-radius:16px;overflow:hidden;margin:0}
+  .gallery figure:first-child{grid-row:span 2}
+  .gallery figure.wide{grid-column:span 2}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}
+  .gallery figure:hover img{transform:scale(1.06)}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;color:#fff;font-weight:700;background:linear-gradient(transparent,rgba(8,36,75,.85))}
+
+  /* city banner */
+  .city{position:relative;color:#fff;text-align:center;padding:110px 0;
+    background:linear-gradient(rgba(8,36,75,.55),rgba(8,36,75,.75)),url(img/almaty-night.jpg) center/cover no-repeat fixed}
+  .city h2{font-size:36px;margin-bottom:12px}
+  .city p{max-width:640px;margin:0 auto;color:#dbe4f3;font-size:17px}
+  .credits{margin-top:10px;font-size:11px;opacity:.6}
+  .card-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .date{font-size:13px;color:var(--muted)}
+  .tag{align-self:flex-start;font-size:12px;font-weight:700;background:#e8eefa;color:var(--blue);padding:3px 10px;border-radius:20px}
+  .card h3{font-size:17px;color:var(--navy);line-height:1.35}
+  .card p{font-size:14px;color:var(--muted)}
+
+  /* announcements */
+  .ann{display:grid;gap:14px}
+  .ann-item{display:flex;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px}
+  .ann-date{min-width:66px;text-align:center;background:var(--navy);color:#fff;border-radius:10px;padding:8px}
+  .ann-date b{display:block;font-size:24px;line-height:1}
+  .ann-date small{font-size:12px;color:var(--gold)}
+  .ann-item h4{color:var(--navy);font-size:16px}
+  .ann-item p{color:var(--muted);font-size:14px}
+
+  /* faculties */
+  .white{background:#fff}
+  .fac{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .fac a{border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px;transition:.2s;background:var(--bg)}
+  .fac a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .fac a:hover h4{color:#fff}
+  .fac .ico{font-size:30px}
+  .fac h4{color:var(--navy);font-size:15px;line-height:1.35}
+
+  /* admission */
+  .cta{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;border-radius:24px;padding:50px;display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center}
+  .cta h2{font-size:30px;margin-bottom:12px}
+  .cta p{color:#d6e0f0}
+  .steps{display:grid;gap:10px}
+  .steps div{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 16px;font-size:15px}
+  .steps b{color:var(--gold);margin-right:8px}
+
+  /* faq */
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+  summary{cursor:pointer;padding:18px 22px;font-weight:700;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:22px;line-height:1;color:var(--gold)}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 22px 18px;color:var(--muted)}
+
+  /* partners */
+  .partners{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .partners div{height:80px;border:1px dashed #c5cfdd;border-radius:12px;display:grid;place-items:center;color:var(--muted);font-weight:700;font-size:14px;text-align:center;padding:8px;background:#fff}
+
+  /* footer */
+  footer{background:var(--navy);color:#b9c6da;padding:60px 0 24px;font-size:14px}
+  .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+  footer h5{color:#fff;font-size:16px;margin-bottom:14px}
+  footer li{list-style:none;margin-bottom:8px}
+  footer a:hover{color:var(--gold)}
+  .social{display:flex;gap:10px;margin-top:14px}
+  .social a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-weight:700;color:#fff}
+  .social a:hover{background:var(--gold);color:var(--navy)}
+  .copy{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:20px;text-align:center;font-size:13px}
+
+  /* mobile */
+  @media (max-width:960px){
+    .hero .wrap{grid-template-columns:1fr;padding-top:50px;padding-bottom:80px}
+    .hero h1{font-size:32px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:1fr 1fr}
+    .fac{grid-template-columns:1fr 1fr}
+    .cta{grid-template-columns:1fr;padding:30px}
+    .partners{grid-template-columns:repeat(3,1fr)}
+    .fgrid{grid-template-columns:1fr 1fr}
+    .hist{grid-template-columns:1fr;gap:30px}
+    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+    .gallery figure:first-child{grid-column:span 2;grid-row:span 1}
+    .city{background-attachment:scroll}
+    .burger{display:block}
+    nav{position:absolute;top:72px;left:0;right:0;background:#fff;box-shadow:0 10px 20px rgba(0,0,0,.08);display:none}
+    nav.open{display:block}
+    nav ul{flex-direction:column;padding:10px 16px 16px}
+    .topbar .links{display:none}
+  }
+  @media (max-width:600px){
+    section{padding:50px 0}
+    .head h2{font-size:25px}
+    .grid,.fac,.fgrid{grid-template-columns:1fr}
+    .partners{grid-template-columns:1fr 1fr}
+    .hero h1{font-size:27px}
+    .hero p{font-size:16px}
+    .stat b{font-size:26px}
+    .logo-text small{display:none}
+    .hist-photos .small{right:0}
+    .gallery{grid-template-columns:1fr}
+    .gallery figure:first-child,.gallery figure.wide{grid-column:auto}
+    .city{padding:70px 0}
+    .city h2{font-size:27px}
+  }
+</style>
+</head>
+<body>
+
+<div style="background:#d9a640;color:#08244B;text-align:center;font-size:13px;font-weight:600;padding:6px 16px">Учебный проект студента — не официальный сайт. Официальный сайт: <a href="https://abai.university" style="text-decoration:underline">abai.university</a></div>
+<div class="topbar">
+  <div class="wrap">
+    <div class="links">
+      <a href="#">Студентам</a><a href="#">Сотрудникам</a><a href="#">Выпускникам</a><a href="#">Цифровая библиотека</a>
+    </div>
+    <div class="lang"><span>ҚАЗ</span><span class="on">РУС</span><span>ENG</span></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo">
+      <div class="logo-mark">A</div>
+      <div class="logo-text"><b>КазНПУ им. Абая</b><small>Казахский национальный педагогический университет</small></div>
+    </a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#news">Новости</a></li>
+        <li><a href="#faculties">Факультеты</a></li>
+        <li><a href="#admission">Абитуриентам</a></li>
+        <li><a href="#faq">Вопросы</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="hero" id="about">
+  <div class="wrap">
+    <div>
+      <div class="badge">🎓 С 1928 года готовим учителей</div>
+      <h1>Педагогический университет <em>№1</em> в Казахстане</h1>
+      <p>Более 150 образовательных программ, сотрудничество с 100+ университетами мира и современная студенческая жизнь в центре Алматы.</p>
+      <div class="btns">
+        <a href="#admission" class="btn btn-gold">Поступить</a>
+        <a href="#faculties" class="btn btn-ghost">Факультеты</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Быстрые ссылки</h3>
+      <ul>
+        <li>📅 Академический календарь</li>
+        <li>🗓️ Расписание занятий</li>
+        <li>📚 Электронная библиотека</li>
+        <li>🏠 Общежития</li>
+        <li>💬 Служба поддержки студентов</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>★ Лидер в образовании с 1928 года</span><span>★ 100+ партнёрских университетов</span><span>★ 150+ образовательных программ</span><span>★ Педагогический университет №1</span>
+    <span>★ Лидер в образовании с 1928 года</span><span>★ 100+ партнёрских университетов</span><span>★ 150+ образовательных программ</span><span>★ Педагогический университет №1</span>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:70px">
+  <div class="stats">
+    <div class="stat"><b>1928</b><span>год основания</span></div>
+    <div class="stat"><b>150+</b><span>образовательных программ</span></div>
+    <div class="stat"><b>100+</b><span>вузов-партнёров</span></div>
+    <div class="stat"><b>20 000+</b><span>студентов</span></div>
+  </div>
+</div>
+
+<section id="history">
+  <div class="wrap hist">
+    <div class="hist-photos">
+      <img src="img/campus.jpg" alt="Корпус университета">
+      <img class="small" src="img/students-1928.jpg" alt="Студенты первого курса, 1928 год">
+    </div>
+    <div>
+      <h2>Почти 100 лет истории</h2>
+      <p>Университет основан в 1928 году как первый казахский высший педагогический институт. На фото — студенты первого набора.</p>
+      <p>Сегодня это один из ведущих вузов страны. Здесь готовят учителей, психологов, филологов, математиков, художников и специалистов по многим другим направлениям.</p>
+      <div class="year"><b>1928</b><span>первый набор студентов</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="head"><h2>Новости</h2><a href="#" class="more">Все новости →</a></div>
+    <div class="grid">
+      <a href="#" class="card">
+        <div class="thumb-box"><div class="thumb t1"></div></div>
+        <div class="card-body">
+          <span class="tag">Рейтинги</span>
+          <span class="date">28.11.2026</span>
+          <h3>Университет укрепил позиции в международном рейтинге QS</h3>
+          <p>Вуз вошёл в число ведущих университетов Казахстана по версии QS.</p>
+        </div>
+      </a>
+      <a href="#" class="card">
+        <div class="thumb-box"><div class="thumb t2"></div></div>
+        <div class="card-body">
+          <span class="tag">Международное</span>
+          <span class="date">24.11.2026</span>
+          <h3>Студенты отправились по программе академической мобильности</h3>
+          <p>Обучение в партнёрских вузах Европы и Азии в весеннем семестре.</p>
+        </div>
+      </a>
+      <a href="#" class="card">
+        <div class="thumb-box"><div class="thumb t3"></div></div>
+        <div class="card-body">
+          <span class="tag">Наука</span>
+          <span class="date">19.11.2026</span>
+          <h3>Молодые учёные представили проекты на научной конференции</h3>
+          <p>Лучшие работы получат поддержку для дальнейших исследований.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap">
+    <div class="head"><h2>Объявления</h2><a href="#" class="more">Все объявления →</a></div>
+    <div class="ann">
+      <div class="ann-item"><div class="ann-date"><b>05</b><small>ДЕК</small></div><div><h4>День открытых дверей</h4><p>Главный корпус, пр. Достык, 13 — начало в 11:00</p></div></div>
+      <div class="ann-item"><div class="ann-date"><b>12</b><small>ДЕК</small></div><div><h4>Начало зимней экзаменационной сессии</h4><p>Расписание экзаменов доступно в личном кабинете</p></div></div>
+      <div class="ann-item"><div class="ann-date"><b>20</b><small>ДЕК</small></div><div><h4>Конкурс студенческих стартапов</h4><p>Приём заявок до 18 декабря</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faculties">
+  <div class="wrap">
+    <div class="head"><h2>Факультеты и институты</h2></div>
+    <div class="fac">
+      <a href="#"><span class="ico">📖</span><h4>Филологический факультет</h4></a>
+      <a href="#"><span class="ico">➗</span><h4>Математика, физика и информатика</h4></a>
+      <a href="#"><span class="ico">🌿</span><h4>Естествознание и география</h4></a>
+      <a href="#"><span class="ico">🗣️</span><h4>Иностранные языки</h4></a>
+      <a href="#"><span class="ico">🎨</span><h4>Факультет искусств</h4></a>
+      <a href="#"><span class="ico">🧠</span><h4>Педагогика и психология</h4></a>
+      <a href="#"><span class="ico">🏛️</span><h4>История и право</h4></a>
+      <a href="#"><span class="ico">⚽</span><h4>Физическая культура и спорт</h4></a>
+    </div>
+  </div>
+</section>
+
+<section id="admission" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Поступление 2027</h2>
+        <p>Бакалавриат, магистратура и докторантура. Государственные гранты, скидки для отличников и места в общежитии для иногородних студентов.</p>
+        <div class="btns" style="margin-top:22px"><a href="#contacts" class="btn btn-gold">Приёмная комиссия</a></div>
+      </div>
+      <div class="steps">
+        <div><b>1</b>Сдай ЕНТ</div>
+        <div><b>2</b>Выбери программу</div>
+        <div><b>3</b>Подай документы</div>
+        <div><b>4</b>Стань студентом!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="white">
+  <div class="wrap" style="max-width:860px">
+    <div class="head"><h2>Частые вопросы</h2></div>
+    <details><summary>Какие документы нужны для поступления?</summary><p>Удостоверение личности, аттестат, сертификат ЕНТ, медицинская справка 075-У и фотографии 3×4.</p></details>
+    <details><summary>Есть ли общежитие?</summary><p>Да, университет предоставляет места в общежитиях иногородним студентам.</p></details>
+    <details><summary>Можно ли учиться за границей?</summary><p>Да, по программам академической мобильности и двудипломного образования с вузами-партнёрами.</p></details>
+    <details><summary>На каком языке ведётся обучение?</summary><p>На казахском, русском и английском языках — в зависимости от программы.</p></details>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="head"><h2>Фотогалерея</h2></div>
+    <div class="gallery">
+      <figure><img src="img/main-building.jpg" alt=""><figcaption>Главный корпус</figcaption></figure>
+      <figure><img src="img/campus.jpg" alt=""><figcaption>Кампус летом</figcaption></figure>
+      <figure><img src="img/conference.jpg" alt="" style="object-position:center 30%"><figcaption>Научные конференции</figcaption></figure>
+      <figure class="wide"><img src="img/dostyk.jpg" alt=""><figcaption>Проспект Достык</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="city">
+  <div class="wrap">
+    <h2>Учись в сердце Алматы</h2>
+    <p>Университет находится в центре города, рядом с горами, парками и главными достопримечательностями Алматы.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="head"><h2>Партнёры</h2></div>
+    <div class="partners">
+      <div>Университет&nbsp;1</div><div>Университет&nbsp;2</div><div>Университет&nbsp;3</div><div>Университет&nbsp;4</div><div>Университет&nbsp;5</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h5>КазНПУ имени Абая</h5>
+        <p>050010, г. Алматы,<br>пр. Достык, 13</p>
+        <p style="margin-top:10px">📞 +7 (727) 390-60-05<br>🎓 Приёмная: +7 (727) 390-60-04</p>
+        <div class="social"><a href="#">IG</a><a href="#">TG</a><a href="#">YT</a><a href="#">FB</a></div>
+      </div>
+      <div><h5>Университет</h5><ul><li><a href="#">История</a></li><li><a href="#">Руководство</a></li><li><a href="#">Рейтинги</a></li><li><a href="#">Вакансии</a></li></ul></div>
+      <div><h5>Обучение</h5><ul><li><a href="#">Бакалавриат</a></li><li><a href="#">Магистратура</a></li><li><a href="#">Расписание</a></li><li><a href="#">Календарь</a></li></ul></div>
+      <div><h5>Наука</h5><ul><li><a href="#">Журналы</a></li><li><a href="#">Лаборатории</a></li><li><a href="#">Совет молодых учёных</a></li><li><a href="#">Публикации</a></li></ul></div>
+    </div>
+    <div class="copy">© 2026 Учебный проект. Сайт создан в образовательных целях.<div class="credits">Фото: Wikimedia Commons — Mheidegger (PD), Davide Mauro, Mirasyessenov, Bekbal (CC BY-SA), monovision/Flickr (CC BY-SA 2.0), panoramio (CC BY 3.0).</div></div>
+  </div>
+</footer>
+
+<script>
+  var nav = document.getElementById('nav');
+  document.getElementById('burger').onclick = function(){ nav.classList.toggle('open'); };
+  nav.querySelectorAll('a').forEach(function(a){ a.onclick = function(){ nav.classList.remove('open'); }; });
+</script>
+</body>
+</html>
