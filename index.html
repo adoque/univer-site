@@ -29,7 +29,8 @@
   header{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 14px rgba(8,36,75,.08)}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
   .logo{display:flex;align-items:center;gap:12px}
-  .logo-mark{width:46px;height:46px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:20px;border:3px solid var(--gold)}
+  .logo-mark{width:56px;height:56px;border-radius:50%;object-fit:cover;flex-shrink:0}
+  .f-logo{width:72px;height:72px;border-radius:50%;margin-bottom:12px;background:#fff;padding:3px}
   .logo-text b{display:block;color:var(--navy);font-size:17px;line-height:1.1}
   .logo-text small{color:var(--muted);font-size:12px}
   nav ul{list-style:none;display:flex;gap:4px}
@@ -157,8 +158,11 @@
   details p{padding:0 22px 18px;color:var(--muted)}
 
   /* partners */
-  .partners{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-  .partners div{height:80px;border:1px dashed #c5cfdd;border-radius:12px;display:grid;place-items:center;color:var(--muted);font-weight:700;font-size:14px;text-align:center;padding:8px;background:#fff}
+  .partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .partners a{height:96px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;padding:16px 18px;background:#fff;transition:.25s}
+  .partners img{max-width:100%;max-height:56px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:.25s}
+  .partners a:hover{box-shadow:0 10px 24px rgba(8,36,75,.1);transform:translateY(-3px)}
+  .partners a:hover img{filter:none;opacity:1}
 
   /* footer */
   footer{background:var(--navy);color:#b9c6da;padding:60px 0 24px;font-size:14px}
@@ -179,7 +183,6 @@
     .grid{grid-template-columns:1fr 1fr}
     .fac{grid-template-columns:1fr 1fr}
     .cta{grid-template-columns:1fr;padding:30px}
-    .partners{grid-template-columns:repeat(3,1fr)}
     .fgrid{grid-template-columns:1fr 1fr}
     .hist{grid-template-columns:1fr;gap:30px}
     .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
@@ -196,6 +199,7 @@
     .head h2{font-size:25px}
     .grid,.fac,.fgrid{grid-template-columns:1fr}
     .partners{grid-template-columns:1fr 1fr}
+    .logo-mark{width:48px;height:48px}
     .hero h1{font-size:27px}
     .hero p{font-size:16px}
     .stat b{font-size:26px}
@@ -223,7 +227,7 @@
 <header>
   <div class="wrap">
     <a href="#" class="logo">
-      <div class="logo-mark">A</div>
+      <img class="logo-mark" src="img/logo.png" alt="Логотип КазНПУ">
       <div class="logo-text"><b>КазНПУ им. Абая</b><small>Казахский национальный педагогический университет</small></div>
     </a>
     <nav id="nav">
@@ -408,7 +412,13 @@
   <div class="wrap">
     <div class="head"><h2>Партнёры</h2></div>
     <div class="partners">
-      <div>Университет&nbsp;1</div><div>Университет&nbsp;2</div><div>Университет&nbsp;3</div><div>Университет&nbsp;4</div><div>Университет&nbsp;5</div>
+      <a href="#" title="Банк ЦентрКредит"><img src="img/partners/bcc.svg" alt="Банк ЦентрКредит" loading="lazy"></a>
+      <a href="#" title="Halyk Bank"><img src="img/partners/halyk.svg" alt="Halyk Bank" loading="lazy"></a>
+      <a href="#" title="Kaspi.kz"><img src="img/partners/kaspi.png" alt="Kaspi.kz" loading="lazy"></a>
+      <a href="#" title="Air Astana"><img src="img/partners/air-astana.png" alt="Air Astana" loading="lazy"></a>
+      <a href="#" title="Sorbonne Université"><img src="img/partners/sorbonne.png" alt="Sorbonne Université" loading="lazy"></a>
+      <a href="#" title="Université de Strasbourg"><img src="img/partners/strasbourg.png" alt="Université de Strasbourg" loading="lazy"></a>
+      <a href="#" title="Université de Lorraine"><img src="img/partners/lorraine.png" alt="Université de Lorraine" loading="lazy"></a>
     </div>
   </div>
 </section>
@@ -417,6 +427,7 @@
   <div class="wrap">
     <div class="fgrid">
       <div>
+        <img class="f-logo" src="img/logo.png" alt="">
         <h5>КазНПУ имени Абая</h5>
         <p>050010, г. Алматы,<br>пр. Достык, 13</p>
         <p style="margin-top:10px">📞 +7 (727) 390-60-05<br>🎓 Приёмная: +7 (727) 390-60-04</p>
